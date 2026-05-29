@@ -1,0 +1,67 @@
+[project]
+name = "back-end"
+version = "0.1.0"
+description = "Production-ready FastAPI backend built with Clean Architecture."
+readme = "README.md"
+authors = [
+    { name = "uzrama", email = "mark.uzun7@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.18.4",
+    "asyncpg>=0.31.0",
+    "auth0-fastapi-api>=1.0.0b7",
+    "bcrypt>=5.0.0",
+    "coloredlogs>=15.0.1",
+    "cryptography>=48.0.0",
+    "fastapi[standard]>=0.136.3",
+    "pydantic[email]>=2.13.4",
+    "pydantic-settings>=2.14.1",
+    "pyjwt>=2.13.0",
+    "sqlalchemy>=2.0.50",
+    "taskiq>=0.12.4",
+    "uvloop>=0.22.1",
+    "taskiq-redis>=1.2.2",
+    "redis>=7.4.0",
+    "taskiq-fastapi>=0.5.0",
+    "apscheduler-dishka>=1.1.0",
+    "dishka[fastapi]>=1.10.1",
+    "uvicorn>=0.48.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.15.15",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "PL", "RUF", "D"]
+ignore = ["E501", "D100", "D104"]
+
+[tool.basedpyright]
+reportUnusedCallResult = false
+reportAny = false
+reportExplicitAny = false
+reportUnknownVariableType = false
+reportUnknownParameterType = false
+reportUnknownArgumentType = false
+reportUnknownMemberType = false
+reportMissingTypeStubs = false
+reportUnreachable = false
+reportUntypedFunctionDecorator = false
+reportUntypedBaseClass = false
+reportImplicitStringConcatenation = "none"
+ignore = [
+    "tests",
+    "migrations",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

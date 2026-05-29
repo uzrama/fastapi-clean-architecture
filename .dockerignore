@@ -1,0 +1,19 @@
+# Git
+.git
+.gitignore
+# Python environments
+.venv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+# Tests
+.pytest_cache/
+tests/
+# Environment variables
+.env
+.env.*
+# Project files
+README.md
+Makefile
+pytest.ini
