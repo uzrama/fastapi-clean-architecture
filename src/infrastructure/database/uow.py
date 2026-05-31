@@ -4,6 +4,8 @@ from typing import Self, final, override
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.application.common.interfaces.uow import UnitOfWorkProtocol
+from src.application.users.interfaces.repository import UserRepositoryProtocol
+from src.infrastructure.database.repositories.user import UserRepository
 
 
 @final
@@ -15,9 +17,21 @@ class SQLAlchemyUnitOfWork(UnitOfWorkProtocol):
     """
 
     def __init__(self, session: AsyncSession):
-        """Initialize the Unit of Work with a database session."""
+        """Initialize the Unit of Work with a database session.
+
+        Args:
+            session: The SQLAlchemy asynchronous session used to
+                execute database commands and manage the transaction lifecycle.
+
+        """
         self._session = session
-        # self.users = UserRepository(self._session)
+        self._users = UserRepository(self._session)
+
+    @property
+    @override
+    def users(self) -> UserRepositoryProtocol:
+        """Access the user repository associated with this unit of work."""
+        return self._users
 
     @override
     async def __aenter__(self) -> Self:

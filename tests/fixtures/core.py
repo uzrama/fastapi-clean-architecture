@@ -1,3 +1,5 @@
+from unittest.mock import AsyncMock, MagicMock
+
 import pytest
 import pytest_asyncio
 from fastapi import FastAPI
@@ -29,3 +31,21 @@ async def client(app: FastAPI):
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         yield ac
+
+
+@pytest.fixture
+def mock_uow(mock_user_repo):
+    """Mock the UnitOfWorkProtocol."""
+    uow = AsyncMock()
+    # When using `async with self.uow:`, it calls __aenter__
+    uow.__aenter__.return_value = uow
+    uow.users = mock_user_repo
+    return uow
+
+
+@pytest.fixture
+def mock_password_hasher():
+    """Mock the PasswordHasherProtocol."""
+    hasher = MagicMock()
+    hasher.hash.return_value = "hashed_password_string"
+    return hasher

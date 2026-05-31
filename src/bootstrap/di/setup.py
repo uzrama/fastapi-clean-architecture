@@ -4,6 +4,7 @@ from src.bootstrap.di.providers.cache import CacheProvider
 from src.bootstrap.di.providers.database import DatabaseProvider
 from src.bootstrap.di.providers.health import HealthProvider
 from src.bootstrap.di.providers.settings import SettingsProvider
+from src.bootstrap.di.providers.users import UsersProvider
 
 
 def setup_di() -> AsyncContainer:
@@ -21,6 +22,7 @@ def setup_di() -> AsyncContainer:
         HealthProvider(),
         CacheProvider(),
         DatabaseProvider(),
+        UsersProvider(),
     )
 
     return _container

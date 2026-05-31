@@ -11,7 +11,7 @@ class UserEntity:
     database or framework implementations.
     """
 
-    def __init__(
+    def __init__(  # noqa: PLR0913
         self,
         id: uuid.UUID,
         email: str,

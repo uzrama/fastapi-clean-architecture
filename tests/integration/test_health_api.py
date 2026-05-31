@@ -15,7 +15,7 @@ async def test_health_ok(client: AsyncClient):
         client: The asynchronous HTTP client used to perform the request.
 
     """
-    response = await client.get("/v1/")
+    response = await client.get("/")
     # Verify the HTTP status code.
     assert response.status_code == status.HTTP_200_OK
     # Verify the response structure and content.
