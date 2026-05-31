@@ -58,6 +58,21 @@ lint: ## Run ruff checks
 
 
 ##@ Database
+.PHONY: migration
+migration: ## Make database migration
+	@uv run alembic revision \
+	  --autogenerate \
+	  --rev-id $(shell python migrations/_get_revision_id.py) \
+	  --message $(message)
+
+.PHONY: migrate
+migrate: ## Apply database migrations
+	@uv run alembic upgrade head
+
+.PHONY: downgrade
+downgrade: ## Rollback the last migration
+	@uv run alembic downgrade -1
+
 .PHONY: run-db
 run-db: ## Run bot database containers
 	@docker compose up -d --remove-orphans db redis

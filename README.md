@@ -86,6 +86,16 @@ make run
 
 ---
 
+## 🗄 Database & Migrations
+
+The project uses Alembic for asynchronous migrations integrated with SQLAlchemy.
+
+- **Create Migration**: `make migration m="description"`
+- **Apply Migrations**: `make migrate`
+- **Rollback**: `make downgrade`
+
+---
+
 ## 🧪 Development Standards
 
 We enforce strict quality standards to maintain a clean codebase:

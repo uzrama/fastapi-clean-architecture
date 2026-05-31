@@ -4,6 +4,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.application.common.interfaces.db import DatabaseGatewayProtocol
+from src.domain.exceptions.infrastucture import DatabaseConnectionError
 
 
 @final
@@ -38,5 +39,5 @@ class PostgresGateway(DatabaseGatewayProtocol):
         try:
             await self.session.execute(text("SELECT 1"))
             return True
-        except Exception:
+        except DatabaseConnectionError:
             return False

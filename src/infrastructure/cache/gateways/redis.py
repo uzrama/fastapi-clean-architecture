@@ -3,6 +3,7 @@ from typing import final, override
 from redis.asyncio import Redis
 
 from src.application.common.interfaces.cache import CacheGatewayProtocol
+from src.domain.exceptions.infrastucture import CacheConnectionError
 
 
 @final
@@ -36,5 +37,5 @@ class RedisGateway(CacheGatewayProtocol):
         """
         try:
             return await self.redis_client.ping()  # pyright: ignore[reportGeneralTypeIssues]
-        except Exception:
+        except CacheConnectionError:
             return False
